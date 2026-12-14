@@ -1,0 +1,78 @@
+<section id="sectionSettings" class="app-section hidden">
+  <form onsubmit="handleSaveSchoolProfile(event)">
+    <div class="card-panel">
+      <div style="font-size:16px; font-weight:800; margin-bottom:14px; color:#1e3a8a;">
+        <i class="fa-solid fa-building-columns"></i> Identitas Satuan Pendidikan
+      </div>
+      <div class="grid-3">
+        <div class="form-group"><label class="form-label">Nama Sekolah *</label><input type="text" id="profNama" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">NPSN *</label><input type="text" id="profNpsn" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">Jenjang</label><select id="profJenjang" class="form-control"><option value="SD">SD</option><option value="MI">MI</option><option value="SMP">SMP</option></select></div>
+        <div class="form-group"><label class="form-label">Status Sekolah</label><select id="profStatus" class="form-control"><option value="NEGERI">NEGERI</option><option value="SWASTA">SWASTA</option></select></div>
+        <div class="form-group"><label class="form-label">Pemerintah Daerah (Kop Baris 1)</label><input type="text" id="profPemda" class="form-control" placeholder="PEMERINTAH KABUPATEN ..."></div>
+        <div class="form-group"><label class="form-label">Dinas Pendidikan (Kop Baris 2)</label><input type="text" id="profDinas" class="form-control" placeholder="DINAS PENDIDIKAN"></div>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group"><label class="form-label">Alamat Jalan / Dusun</label><input type="text" id="profAlamat" class="form-control"></div>
+        <div class="form-group"><label class="form-label">Email Sekolah</label><input type="email" id="profEmailSekolah" class="form-control" placeholder="sekolah@gmail.com"></div>
+        <div class="form-group"><label class="form-label">Kecamatan</label><input type="text" id="profKec" class="form-control"></div>
+        <div class="form-group"><label class="form-label">Kabupaten / Kota</label><input type="text" id="profKab" class="form-control"></div>
+        <div class="form-group"><label class="form-label">Provinsi</label><input type="text" id="profProv" class="form-control"></div>
+        <div class="form-group"><label class="form-label">Kode Pos</label><input type="text" id="profKodePos" class="form-control"></div>
+      </div>
+    </div>
+
+    <div class="card-panel" style="border-left:5px solid #0d9488;">
+      <div style="font-size:16px; font-weight:800; margin-bottom:10px; color:#0f766e;">
+        <i class="fa-solid fa-clock"></i> Jadwal Rapat, Pengumuman Kelulusan &amp; Mode Semester
+      </div>
+      <div style="background:#f0fdfa; border:1px solid #99f6e4; padding:10px 14px; border-radius:8px; font-size:12.5px; color:#115e59; margin-bottom:14px;">
+        <b>Info Portal Siswa:</b> Tanggal Kelulusan dan Pukul Pengumuman mengatur <b>Jam Hitung Mundur</b> secara otomatis pada halaman depan menu <b>Pengumuman Kelulusan</b>.
+      </div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label class="form-label">Tanggal Rapat Kelulusan</label>
+          <input type="text" id="profTglRapat" class="form-control" placeholder="Contoh: 01 Juni 2026">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tanggal Pengumuman Kelulusan *</label>
+          <input type="date" id="profTglPengumuman" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pukul Pengumuman Dibuka (WIB) *</label>
+          <input type="time" id="profJamPengumuman" class="form-control" value="10:00">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nomor SK Penetapan Kelulusan</label>
+          <input type="text" id="profNoSkLulus" class="form-control" placeholder="B/087/400.3.11/VI/2026">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mode Perhitungan Nilai Rapor</label>
+          <select id="profJumlahSemester" class="form-control">
+            <option value="6">6 Semester (Kelas 4, 5, 6 - Smt 1 s/d 6)</option>
+            <option value="4">4 Semester (Kelas 5 &amp; 6 - Smt 1 s/d 4)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tahun Pelajaran</label>
+          <input type="text" id="profTapel" class="form-control" placeholder="2025/2026">
+        </div>
+      </div>
+    </div>
+
+    <div class="card-panel">
+      <div style="font-size:16px; font-weight:800; margin-bottom:14px; color:#1e3a8a;">
+        <i class="fa-solid fa-signature"></i> Penandatangan Dokumen (Kepala Sekolah)
+      </div>
+      <div class="grid-3">
+        <div class="form-group"><label class="form-label">Nama Kepala Sekolah *</label><input type="text" id="profKepsek" class="form-control" required></div>
+        <div class="form-group"><label class="form-label">NIP Kepala Sekolah</label><input type="text" id="profNipKepsek" class="form-control"></div>
+        <div class="form-group"><label class="form-label">Pangkat / Golongan</label><input type="text" id="profPangkat" class="form-control" placeholder="Pembina Tk. I, IV/b"></div>
+        <div class="form-group"><label class="form-label">Tempat Terbit Dokumen</label><input type="text" id="profTempatTerbit" class="form-control"></div>
+        <div class="form-group"><label class="form-label">Tanggal Terbit SKL / Transkrip</label><input type="text" id="profTglTerbit" class="form-control" placeholder="02 Juni 2026"></div>
+      </div>
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Simpan Identitas &amp; Jadwal Kelulusan</button>
+    </div>
+  </form>
+</section>
